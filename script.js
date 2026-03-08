@@ -321,7 +321,7 @@ Generate ${count} unique prompts:`;
                 'Authorization': `Bearer ${apiKey}`
             },
             body: JSON.stringify({
-                model: 'gemini-fast',
+                model: 'gemini-search',
                 messages: [{ role: 'user', content: systemPrompt }],
                 temperature: 1.5,
                 top_p: 0.98,
@@ -330,14 +330,32 @@ Generate ${count} unique prompts:`;
         });
 
         if (!response.ok) {
-            console.error(`Error ${response.status}: No se pudieron generar prompts`);
+            console.error(`Error ${response.status}: No se pudieron generar prompts con IA`);
             throw new Error(`Error ${response.status}`);
         }
 
         const data = await response.json();
         const generatedText = data.choices?.[0]?.message?.content || '';
         
-        console.log('Prompts generados por IA:', generatedText);
+        console.log('Respuesta de IA:', generatedText);
+        
+        // Detectar mensajes de error o avisos de la API
+        const errorPatterns = [
+            /pollinations.*deprecated/i,
+            /important notice/i,
+            /api.*depolated/i,
+            /authenticated users/i,
+            /legacy.*api/i,
+            /note:.*anonymous/i,
+            /enter\.pollinations\.ai/i
+        ];
+        
+        const hasError = errorPatterns.some(pattern => pattern.test(generatedText));
+        
+        if (hasError) {
+            console.warn('API devolvió mensaje de error, usando generación avanzada');
+            return generateAdvancedPrompts(count);
+        }
         
         let prompts = generatedText
             .split('\n')
