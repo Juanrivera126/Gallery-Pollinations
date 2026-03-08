@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mosaico de imágenes - Galería Pollinations</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="controls">
+        <div class="header-controls">
+            <p class="gallery-title" data-i18n="title">Galería Pollinations creada por Juan Guillermo Rivera Berrío con tecnología Gemini 2.5</p>
+            <select id="languageSelect" class="language-select">
+                <option value="es" selected>🇪🇸 Español</option>
+                <option value="en">🇬🇧 English</option>
+                <option value="fr">🇫🇷 Français</option>
+            </select>
+        </div>
+        
+        <div id="apiKeySection" class="api-key-section">
+            <input 
+                type="password" 
+                id="apiKeyInput" 
+                class="api-key-input" 
+                placeholder="Ingresa tu API Key..."
+                data-i18n-placeholder="apiKeyPlaceholder"
+            >
+            <button id="btnGetApiKey" class="btn-get-api-key" data-i18n="getApiKey">
+                Obtener API Key
+            </button>
+        </div>
+        
+        <div class="feed-controls">
+            <button id="btnStartFeed" class="btn-start-feed" data-i18n="startGallery">
+                ▶️ Iniciar Galería
+            </button>
+            <button id="btnToggleFeed" style="display: none;" data-i18n="pauseFeed">Pausar Feed</button>
+            <button id="btnTogglePrompt" class="btn-toggle-prompt" style="display: none;" data-i18n="customPrompt">
+                ✏️ Prompt Personalizado
+            </button>
+            <button id="btnShowStyles" class="btn-styles" style="display: none;" data-i18n="styles">
+                🎨 Estilos
+            </button>
+            <button id="btnShowApiKey" class="btn-api-key" style="display: none;" data-i18n="apiKey">
+                🔑 API Key
+            </button>
+        </div>
+
+        <div class="model-buttons" style="display: none;">
+            <button id="btnModelZImage" class="btn-model zimage active">
+                ⚡ Z-Image Turbo
+            </button>
+            <button id="btnModelFlux" class="btn-model flux">
+                🌊 Flux Schnell
+            </button>
+            <button id="btnModelGPT" class="btn-model gptimage">
+                🖼️ GPT Image
+            </button>
+        </div>
+
+        <div id="customPromptContainer" class="custom-prompt-container">
+            <label class="custom-prompt-label" data-i18n="enterCustomPrompt">Ingresa tu prompt personalizado:</label>
+            <textarea 
+                id="customPromptInput" 
+                class="custom-prompt-input" 
+                placeholder="Ejemplo: A serene mountain landscape at sunset with golden light..."
+                data-i18n-placeholder="customPromptPlaceholder"
+            ></textarea>
+        </div>
+        
+        <div id="styleSelectorContainer" class="style-selector-container">
+            <div class="style-selector-title" data-i18n="selectStyle">🎨 Selecciona un estilo para las imágenes:</div>
+            <select id="styleSelect" class="style-select">
+                <option value="" selected>🔄 Aleatorio</option>
+                <option value="photorealistic, highly detailed, 8k resolution">📷 Realista</option>
+                <option value="professional photography, DSLR, natural lighting">📸 Fotográfico</option>
+                <option value="Pixar style, 3D animation, Disney quality">🎬 Pixar</option>
+                <option value="3D cartoon style, vibrant colors, smooth rendering">🎪 Cartoon 3D</option>
+                <option value="fantasy art, magical atmosphere, epic scene">🧙 Fantasía</option>
+                <option value="anime style, manga art, Japanese animation">🎌 Anime</option>
+                <option value="watercolor painting, soft colors, artistic brush strokes">🎨 Acuarela</option>
+                <option value="oil painting, classical art, rich textures">🖼️ Óleo</option>
+                <option value="cyberpunk style, neon lights, futuristic city">🌃 Cyberpunk</option>
+                <option value="steampunk aesthetic, Victorian era, brass and gears">⚙️ Steampunk</option>
+                <option value="minimalist design, clean lines, simple composition">⬜ Minimalista</option>
+                <option value="abstract art, geometric shapes, vibrant colors">🔷 Abstracto</option>
+                <option value="surrealism, dreamlike, Salvador Dali inspired">🌀 Surrealista</option>
+                <option value="vintage style, retro aesthetic, aged look">📻 Vintage</option>
+                <option value="film noir, black and white, dramatic shadows">🎭 Noir</option>
+                <option value="comic book style, bold lines, pop art">💥 Cómic</option>
+                <option value="pencil sketch, hand drawn, artistic lines">✏️ Boceto</option>
+                <option value="gothic art, dark atmosphere, medieval architecture">🏰 Gótico</option>
+                <option value="impressionist painting, Monet style, soft brush strokes">🌅 Impresionista</option>
+                <option value="vaporwave aesthetic, retro futurism, pastel colors">🌴 Vaporwave</option>
+                <option value="low poly 3D, geometric shapes, faceted design">🔺 Low Poly</option>
+                <option value="isometric view, technical illustration, clean design">📐 Isométrico</option>
+                <option value="neon art, glowing colors, electric atmosphere">💡 Neón</option>
+                <option value="pastel colors, soft tones, gentle aesthetic">🌸 Pastel</option>
+                <option value="baroque art, ornate details, dramatic lighting">👑 Barroco</option>
+                <option value="science fiction, futuristic technology, space age">🚀 Sci-Fi</option>
+                <option value="horror atmosphere, dark mood, eerie lighting">👻 Terror</option>
+                <option value="kawaii style, cute characters, Japanese aesthetic">🐱 Kawaii</option>
+                <option value="grunge aesthetic, rough textures, urban decay">🎸 Grunge</option>
+                <option value="art deco style, geometric patterns, 1920s elegance">💎 Art Deco</option>
+                <option value="pop art, Andy Warhol style, bold colors">🎨 Pop Art</option>
+                <option value="Renaissance painting, classical art, detailed realism">🖌️ Renacimiento</option>
+                <option value="ukiyo-e style, Japanese woodblock print, Hokusai inspired">🗾 Ukiyo-e</option>
+                <option value="pixel art, 8-bit style, retro gaming aesthetic">🕹️ Pixel Art</option>
+                <option value="stained glass art, colorful mosaic, church window style">🪟 Vitral</option>
+                <option value="origami style, paper folding art, geometric paper craft">🦢 Origami</option>
+                <option value="claymation style, stop motion, clay sculpture aesthetic">🎭 Claymation</option>
+                <option value="glitch art, digital corruption, cybernetic errors">📺 Glitch</option>
+                <option value="holographic effect, iridescent colors, futuristic shimmer">✨ Holográfico</option>
+                <option value="biomechanical art, H.R. Giger style, organic machinery">🦾 Biomecánico</option>
+                <option value="psychedelic art, trippy colors, 1960s style">🌈 Psicodélico</option>
+                <option value="expressionist art, emotional intensity, distorted forms">😱 Expresionista</option>
+                <option value="cubist art, Picasso style, geometric fragmentation">🔲 Cubista</option>
+                <option value="pointillism, dot painting, Seurat technique">🔴 Puntillismo</option>
+                <option value="chiaroscuro lighting, dramatic contrast, Caravaggio style">🕯️ Claroscuro</option>
+                <option value="tilt-shift photography, miniature effect, selective focus">🏘️ Tilt-Shift</option>
+                <option value="double exposure, layered images, artistic overlay">👥 Doble Exposición</option>
+                <option value="long exposure photography, light trails, motion blur">🌠 Larga Exposición</option>
+                <option value="art nouveau, flowing lines, organic forms, Mucha style">🌺 Art Nouveau</option>
+            </select>
+        </div>
+    </div>
+    
+    <div class="container" id="container"></div>
+
+    <div id="imageModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-image-container">
+                <img id="modalImageContent" src="" alt="Imagen Ampliada">
+            </div>
+            <p id="modalPromptText"></p>
+            <div class="modal-actions">
+                <button id="btnDownloadImage" data-i18n="download">Descargar</button>
+                <button id="btnOpenImageTab" data-i18n="openInTab">Abrir en otra pestaña</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
